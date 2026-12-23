@@ -25,7 +25,7 @@ export const contactConfig = {
    * Backend integration endpoint for project inquiries.
    * Configure NEXT_PUBLIC_CONTACT_API_ENDPOINT when connecting your backend or CRM.
    */
-  apiEndpoint: process.env.NEXT_PUBLIC_CONTACT_API_ENDPOINT || "",
+  apiEndpoint: process.env.NEXT_PUBLIC_CONTACT_API_ENDPOINT || "/api/contact",
   spamProtection: {
     provider: process.env.NEXT_PUBLIC_CAPTCHA_PROVIDER || "turnstile-ready",
     siteKey: process.env.NEXT_PUBLIC_CAPTCHA_SITE_KEY || "",
