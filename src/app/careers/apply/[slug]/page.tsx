@@ -1,7 +1,16 @@
 import { getJobBySlug } from "@/data/jobs";
+import { getApprovedInternships } from "@/data/internships";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JobApplicationForm } from "@/components/careers/JobApplicationForm";
 import { buildMetadata } from "@/lib/seo";
+
+function resolvePositionTitle(slug: string): string {
+  const job = getJobBySlug(slug);
+  if (job) return job.title;
+  const intern = getApprovedInternships().find((i) => i.slug === slug);
+  if (intern) return intern.title;
+  return slug.replace(/-/g, " ");
+}
 
 export async function generateMetadata({
   params,
@@ -9,11 +18,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const job = getJobBySlug(slug);
-  const title = job ? `Apply: ${job.title}` : "Job Application";
+  const title = `Apply: ${resolvePositionTitle(slug)}`;
   return buildMetadata({
     title,
-    description: `Submit your job application to Agile Invent.`,
+    description: `Submit your application to Agile Invent.`,
     path: `/careers/apply/${slug}`,
   });
 }
@@ -24,8 +32,7 @@ export default async function ApplyForJobPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const job = getJobBySlug(slug);
-  const positionTitle = job ? job.title : slug.replace(/-/g, " ");
+  const positionTitle = resolvePositionTitle(slug);
 
   return (
     <div className="pt-28 pb-20">

@@ -11,9 +11,11 @@ export const careersConfig = {
    * Resume files must NEVER be stored in public directories; connect to an
    * approved secure storage service (e.g. S3/GCS signed upload or backend API).
    */
-  applicationEndpoint: process.env.NEXT_PUBLIC_CAREERS_APPLY_ENDPOINT || "",
+  applicationEndpoint:
+    process.env.NEXT_PUBLIC_CAREERS_APPLY_ENDPOINT || "/api/careers/apply",
   resumeUploadEndpoint: process.env.NEXT_PUBLIC_CAREERS_UPLOAD_ENDPOINT || "",
-  generalResumeEndpoint: process.env.NEXT_PUBLIC_CAREERS_GENERAL_ENDPOINT || "",
+  generalResumeEndpoint:
+    process.env.NEXT_PUBLIC_CAREERS_GENERAL_ENDPOINT || "/api/careers/apply",
   acceptedResumeExtensions: [".pdf", ".doc", ".docx"],
   acceptedResumeMimeTypes: [
     "application/pdf",

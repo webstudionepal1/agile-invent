@@ -193,17 +193,29 @@ export default function CareersPage() {
                   {approvedInternships.map((intern) => (
                     <div
                       key={intern.slug}
-                      className="rounded-xl border border-white/10 bg-[#0B101C] p-5"
+                      className="rounded-xl border border-white/10 bg-[#0B101C] p-5 flex flex-col justify-between gap-4"
                     >
-                      <span className="text-xs font-mono text-[#22D3EE]">
-                        {intern.department}
-                      </span>
-                      <h3 className="text-base font-bold text-[#F7F9FC] mt-1">
-                        {intern.title}
-                      </h3>
-                      <p className="text-xs text-[#9BA6B8] mt-1">
-                        {intern.duration} • {intern.workArrangement}
-                      </p>
+                      <div>
+                        <span className="text-xs font-mono text-[#22D3EE]">
+                          {intern.department}
+                        </span>
+                        <h3 className="text-base font-bold text-[#F7F9FC] mt-1">
+                          {intern.title}
+                        </h3>
+                        <p className="text-xs text-[#9BA6B8] mt-1">
+                          {intern.duration} • {intern.workArrangement} • {intern.location}
+                        </p>
+                        <p className="text-xs text-[#9BA6B8] mt-2 leading-relaxed">
+                          {intern.shortDescription}
+                        </p>
+                      </div>
+                      <Link
+                        href={`/careers/apply/${intern.slug}`}
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#3B82F6] hover:bg-[#2563EB] text-white w-fit"
+                      >
+                        Apply for Internship
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
                     </div>
                   ))}
                 </div>
