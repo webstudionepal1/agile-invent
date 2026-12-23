@@ -3,25 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { industriesData, getIndustryBySlug } from "@/data/industries";
+import { industryPhotos } from "@/data/industryPhotos";
 import { getServiceBySlug } from "@/data/services";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { buildMetadata } from "@/lib/seo";
-
-const industryPhotos: Record<string, { src: string; alt: string }> = {
-  telecom: {
-    src: "/images/services/telecom-fiber.jpg",
-    alt: "Telecommunications switching hardware and fiber-optic patch cabling",
-  },
-  saas: {
-    src: "/images/services/custom-software.jpg",
-    alt: "Software engineering workstation for SaaS product development",
-  },
-  enterprise: {
-    src: "/images/services/cloud-datacenter.jpg",
-    alt: "Enterprise server infrastructure and cloud data center hardware",
-  },
-};
 
 export function generateStaticParams() {
   return industriesData.map((i) => ({ slug: i.slug }));

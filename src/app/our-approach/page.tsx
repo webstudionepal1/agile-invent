@@ -80,8 +80,13 @@ export default function OurApproachPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
-          {pillars.map((p) => (
-            <div key={p.code} className="surface-card rounded-2xl p-6">
+          {pillars.map((p, idx) => (
+            <div
+              key={p.code}
+              className={`surface-card rounded-2xl p-6 ${
+                idx === pillars.length - 1 ? "md:col-span-2 lg:col-span-3" : ""
+              }`}
+            >
               <div className="flex items-center justify-between mb-3">
                 <span className="font-mono text-xs text-[#60A5FA]">
                   PILLAR {p.code}

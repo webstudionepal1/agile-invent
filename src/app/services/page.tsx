@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { servicesData } from "@/data/services";
+import { servicePhotos } from "@/data/servicePhotos";
 import { companyConfig } from "@/config/company";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
@@ -53,14 +55,42 @@ export default function ServicesOverviewPage() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {divServices.map((service) => (
+                <div
+                  className={
+                    divServices.length === 2
+                      ? "grid grid-cols-1 md:grid-cols-2 gap-5"
+                      : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+                  }
+                >
+                  {divServices.map((service, idx) => {
+                    const isLastOrphan3 =
+                      divServices.length > 2 &&
+                      divServices.length % 3 === 1 &&
+                      idx === divServices.length - 1;
+                    return (
                     <Link
                       key={service.slug}
                       href={`/services/${service.slug}`}
-                      className="group surface-card rounded-2xl p-6 flex flex-col justify-between"
+                      className={`group surface-card rounded-2xl p-6 flex flex-col justify-between ${
+                        isLastOrphan3 ? "md:col-span-2 lg:col-span-3" : ""
+                      }`}
                     >
                       <div>
+                        {servicePhotos[service.slug] && (
+                          <div className="relative overflow-hidden rounded-xl border border-white/10 aspect-[16/9] mb-4">
+                            <Image
+                              src={servicePhotos[service.slug].src}
+                              alt={servicePhotos[service.slug].alt}
+                              fill
+                              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                              className="object-cover group-hover:scale-105 transition-transform duration-300"
+                            />
+                            <div
+                              aria-hidden="true"
+                              className="absolute inset-0 bg-gradient-to-t from-[#080B14]/70 via-transparent to-transparent"
+                            />
+                          </div>
+                        )}
                         <div className="flex items-center justify-between mb-4">
                           <span className="w-10 h-10 rounded-xl bg-blue-500/12 border border-blue-500/25 text-[#60A5FA] flex items-center justify-center">
                             <ServiceIcon name={service.iconName} className="w-5 h-5" />
@@ -86,7 +116,8 @@ export default function ServicesOverviewPage() {
                         ))}
                       </div>
                     </Link>
-                  ))}
+                    );
+                  })}
                 </div>
               </section>
             );

@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { solutionsData, getSolutionBySlug } from "@/data/solutions";
+import { solutionPhotos } from "@/data/solutionPhotos";
 import { getServiceBySlug } from "@/data/services";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
@@ -49,28 +51,49 @@ export default async function SolutionDetailPage({
           ]}
         />
 
-        <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#10182C] to-[#0D121F] p-8 sm:p-12 mb-12">
-          <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#22D3EE]">
-            Platform Solution
-          </span>
-          <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold text-[#F7F9FC] tracking-tight">
-            {sol.title}
-          </h1>
-          <p className="mt-3 text-lg text-[#60A5FA] font-medium max-w-3xl">
-            {sol.tagline}
-          </p>
-          <p className="mt-4 text-base text-[#9BA6B8] leading-relaxed max-w-3xl">
-            {sol.overview}
-          </p>
-          <div className="mt-7">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-[#3B82F6] hover:bg-[#2563EB] text-white transition-all"
-            >
-              Request Solution Architecture
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
+        <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-[#10182C] to-[#0D121F] p-8 sm:p-12 mb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className={solutionPhotos[sol.slug] ? "lg:col-span-7" : "lg:col-span-12"}>
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#22D3EE]">
+              Platform Solution
+            </span>
+            <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold text-[#F7F9FC] tracking-tight">
+              {sol.title}
+            </h1>
+            <p className="mt-3 text-lg text-[#60A5FA] font-medium max-w-3xl">
+              {sol.tagline}
+            </p>
+            <p className="mt-4 text-base text-[#9BA6B8] leading-relaxed max-w-3xl">
+              {sol.overview}
+            </p>
+            <div className="mt-7">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold bg-[#3B82F6] hover:bg-[#2563EB] text-white transition-all"
+              >
+                Request Solution Architecture
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
+
+          {solutionPhotos[sol.slug] && (
+            <div className="lg:col-span-5">
+              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0A0F1C] aspect-[16/10]">
+                <Image
+                  src={solutionPhotos[sol.slug].src}
+                  alt={solutionPhotos[sol.slug].alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                  priority
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#080B14]/65 via-transparent to-transparent"
+                />
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Architecture */}

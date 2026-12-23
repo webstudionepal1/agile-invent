@@ -3,67 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, CheckCircle2, AlertTriangle } from "lucide-react";
 import { servicesData, getServiceBySlug } from "@/data/services";
+import { servicePhotos } from "@/data/servicePhotos";
 import { servicesConfig } from "@/config/services";
 import { companyConfig } from "@/config/company";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { buildMetadata } from "@/lib/seo";
-
-const servicePhotos: Record<string, { src: string; alt: string }> = {
-  "custom-software-development": {
-    src: "/images/services/custom-software.jpg",
-    alt: "Software engineering workstation with code editor and reference monitor",
-  },
-  "web-development": {
-    src: "/images/services/web-development.jpg",
-    alt: "Web application source code on a high-resolution developer display",
-  },
-  "mobile-app-development": {
-    src: "/images/services/mobile-app.jpg",
-    alt: "Modern smartphone displaying mobile application interfaces",
-  },
-  "ai-ml-development": {
-    src: "/images/services/ai-engineering.jpg",
-    alt: "High-density compute hardware and processor architecture for AI workloads",
-  },
-  "generative-ai-development": {
-    src: "/images/services/ai-engineering.jpg",
-    alt: "Compute hardware supporting generative AI and machine learning models",
-  },
-  "cloud-devops": {
-    src: "/images/services/cloud-datacenter.jpg",
-    alt: "Enterprise data center server racks and cloud infrastructure hardware",
-  },
-  "cpaas-development": {
-    src: "/images/services/telecom-fiber.jpg",
-    alt: "Telecom network patch panel and high-speed communication cabling",
-  },
-  "sms-software-development": {
-    src: "/images/services/telecom-fiber.jpg",
-    alt: "Network switching hardware for enterprise SMS software platforms",
-  },
-  "a2p-messaging-development": {
-    src: "/images/services/telecom-fiber.jpg",
-    alt: "Carrier network connectivity hardware for A2P messaging pipelines",
-  },
-  "sms-gateway-development": {
-    src: "/images/services/telecom-fiber.jpg",
-    alt: "Telecom gateway network switches and structured cabling",
-  },
-  "sms-switching-development": {
-    src: "/images/services/telecom-fiber.jpg",
-    alt: "High-throughput network routing hardware for SMS switching",
-  },
-  "smpp-development": {
-    src: "/images/services/telecom-fiber.jpg",
-    alt: "Dedicated network links supporting SMPP protocol connectivity",
-  },
-  "voice-platform-development": {
-    src: "/images/services/telecom-fiber.jpg",
-    alt: "Telecom infrastructure supporting SIP and voice communication systems",
-  },
-};
 
 export function generateStaticParams() {
   return servicesData.map((s) => ({ slug: s.slug }));

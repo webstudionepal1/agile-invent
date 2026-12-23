@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { solutionsData } from "@/data/solutions";
+import { solutionPhotos } from "@/data/solutionPhotos";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { buildMetadata } from "@/lib/seo";
@@ -38,6 +40,21 @@ export default function SolutionsOverviewPage() {
               className="group surface-card rounded-2xl p-6 flex flex-col justify-between"
             >
               <div>
+                {solutionPhotos[sol.slug] && (
+                  <div className="relative overflow-hidden rounded-xl border border-white/10 aspect-[16/9] mb-4">
+                    <Image
+                      src={solutionPhotos[sol.slug].src}
+                      alt={solutionPhotos[sol.slug].alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#080B14]/70 via-transparent to-transparent"
+                    />
+                  </div>
+                )}
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#22D3EE]">
                     {sol.division.replace("-", " ")}
