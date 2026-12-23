@@ -1,12 +1,12 @@
-import { technologiesData } from "@/data/technologies";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { TechLogoGrid } from "@/components/sections/TechLogoGrid";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Technologies — Frontend, Backend, Mobile, AI, Cloud & Telecom",
+  title: "Technologies — Frontend, Backend, AI, Data, Cloud & Telecom",
   description:
-    "Explore the production technology stack Agile Invent uses across React, Next.js, Python, Node.js, PostgreSQL, PyTorch, AWS, Docker, SMPP, and SIP.",
+    "Built with technologies that power modern software: React, Next.js, TypeScript, Python, Node.js, PyTorch, TensorFlow, PostgreSQL, Redis, AWS, Docker, Kubernetes, and SMPP.",
   path: "/technologies",
 });
 
@@ -21,44 +21,14 @@ export default function TechnologiesPage() {
             Technology Ecosystem
           </p>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-[#F7F9FC] tracking-tight">
-            Modern, Battle-Tested Engineering Stacks
+            Built with Technologies That Power Modern Software.
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#9BA6B8] leading-relaxed">
-            We choose technologies for long-term maintainability, performance, and protocol compatibility—not hype.
+            We work with modern development frameworks, programming languages, databases, AI platforms and cloud technologies to engineer solutions suited to different business requirements.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {technologiesData.map((category) => (
-            <div key={category.id} className="surface-card rounded-2xl p-7">
-              <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#60A5FA]">
-                {category.division}
-              </span>
-              <h2 className="text-2xl font-bold text-[#F7F9FC] mt-1 mb-2">
-                {category.name}
-              </h2>
-              <p className="text-sm text-[#9BA6B8] mb-5">
-                {category.description}
-              </p>
-
-              <div className="space-y-3">
-                {category.items.map((item) => (
-                  <div
-                    key={item.name}
-                    className="flex items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#0E1422] px-4 py-3"
-                  >
-                    <span className="text-sm font-semibold text-[#F7F9FC]">
-                      {item.name}
-                    </span>
-                    <span className="text-xs text-[#9BA6B8] text-right">
-                      {item.role}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+        <TechLogoGrid showRoleDetails />
       </div>
 
       <FinalCtaSection />

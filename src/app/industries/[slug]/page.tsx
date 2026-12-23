@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle, CheckCircle2, ArrowUpRight } from "lucide-react";
@@ -6,6 +7,21 @@ import { getServiceBySlug } from "@/data/services";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { buildMetadata } from "@/lib/seo";
+
+const industryPhotos: Record<string, { src: string; alt: string }> = {
+  telecom: {
+    src: "/images/services/telecom-fiber.jpg",
+    alt: "Telecommunications switching hardware and fiber-optic patch cabling",
+  },
+  saas: {
+    src: "/images/services/custom-software.jpg",
+    alt: "Software engineering workstation for SaaS product development",
+  },
+  enterprise: {
+    src: "/images/services/cloud-datacenter.jpg",
+    alt: "Enterprise server infrastructure and cloud data center hardware",
+  },
+};
 
 export function generateStaticParams() {
   return industriesData.map((i) => ({ slug: i.slug }));
@@ -49,19 +65,35 @@ export default async function IndustryDetailPage({
           ]}
         />
 
-        <div className="rounded-3xl border border-white/10 bg-[#101626] p-8 sm:p-12 mb-12">
-          <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#22D3EE]">
-            Industry Focus
-          </span>
-          <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold text-[#F7F9FC]">
-            {ind.title}
-          </h1>
-          <p className="mt-3 text-lg text-[#60A5FA] font-medium max-w-3xl">
-            {ind.tagline}
-          </p>
-          <p className="mt-4 text-base text-[#9BA6B8] leading-relaxed max-w-3xl">
-            {ind.summary}
-          </p>
+        <div className="rounded-3xl border border-white/10 bg-[#101626] p-8 sm:p-12 mb-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className={industryPhotos[ind.slug] ? "lg:col-span-7" : "lg:col-span-12"}>
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#22D3EE]">
+              Industry Focus
+            </span>
+            <h1 className="mt-3 text-3xl sm:text-5xl font-extrabold text-[#F7F9FC]">
+              {ind.title}
+            </h1>
+            <p className="mt-3 text-lg text-[#60A5FA] font-medium max-w-3xl">
+              {ind.tagline}
+            </p>
+            <p className="mt-4 text-base text-[#9BA6B8] leading-relaxed max-w-3xl">
+              {ind.summary}
+            </p>
+          </div>
+          {industryPhotos[ind.slug] && (
+            <div className="lg:col-span-5">
+              <div className="relative overflow-hidden rounded-2xl border border-white/15 aspect-[16/10]">
+                <Image
+                  src={industryPhotos[ind.slug].src}
+                  alt={industryPhotos[ind.slug].alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">

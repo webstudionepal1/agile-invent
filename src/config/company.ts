@@ -2,13 +2,13 @@ export const companyConfig = {
   name: "Agile Invent",
   legalName: "Agile Invent",
   officialWebsite: "https://agileinvent.com",
-  tagline: "Engineering What's Next.",
+  tagline: "Engineering Digital Solutions for a Smarter, Connected Future.",
   supportingHeadline:
-    "Building Intelligent Software. Connecting Businesses. Enabling Innovation.",
+    "Software Engineering • Cloud Infrastructure • AI & Telecom Systems",
   description:
-    "Agile Invent transforms ambitious ideas into powerful digital products. We help startups, growing businesses, and enterprises design, develop, and scale modern software applications, intelligent platforms, and advanced communication infrastructure.",
+    "Agile Invent works at the intersection of software engineering, digital innovation and business technology. We help organizations transform ideas and operational requirements into dependable digital products and technology infrastructure.",
   heroDescription:
-    "We build intelligent software, powerful digital products, and scalable communication platforms that move businesses forward.",
+    "Agile Invent is a software engineering and technology company helping businesses build scalable applications, intelligent AI solutions, modern cloud infrastructure and connected digital platforms. We turn complex business requirements into practical, reliable technology.",
   address: {
     line1: "House No. 19, First Floor,",
     line2: "Pocket 14, Sector 24,",

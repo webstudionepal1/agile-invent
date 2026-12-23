@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowUpRight, Layers, Radio, Cpu } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { projectsData } from "@/data/projects";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { PortfolioConceptMockups } from "@/components/graphics/PortfolioConceptMockups";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { buildMetadata } from "@/lib/seo";
 
@@ -67,13 +68,13 @@ export default function PortfolioPage() {
           <div className="space-y-8">
             <div className="surface-card rounded-2xl p-8 sm:p-10">
               <span className="text-xs font-mono uppercase tracking-[0.18em] text-[#22D3EE]">
-                Approved Case Studies Only
+                Approved Case Studies &amp; Illustrative Concepts
               </span>
               <h2 className="text-2xl font-bold text-[#F7F9FC] mt-2">
-                Public Case Studies Pending Client Publication Approval
+                Illustrative Architecture Concepts &amp; Private Walkthroughs
               </h2>
               <p className="mt-3 text-sm sm:text-base text-[#9BA6B8] max-w-2xl leading-relaxed">
-                Many of our custom software, CPaaS, and enterprise AI engagements are delivered under strict confidentiality agreements. Rather than fabricating client names or placeholder metrics, we share relevant architecture walkthroughs privately upon request.
+                We strictly publish only client-approved deployments as case studies. Below are clearly labeled illustrative concepts demonstrating our engineering patterns—and our team can walk through relevant architectures privately on a discovery call.
               </p>
               <div className="mt-6 flex flex-wrap gap-4">
                 <Link
@@ -85,42 +86,14 @@ export default function PortfolioPage() {
                 </Link>
                 <Link
                   href="/solutions"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold border border-white/15 bg-white/[0.04] hover:bg-white/[0.08] text-[#F7F9FC]"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold glass-button text-[#F7F9FC]"
                 >
                   View Solution Blueprints
                 </Link>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <Link href="/solutions/enterprise-software" className="surface-card rounded-2xl p-6 block">
-                <Layers className="w-5 h-5 text-[#60A5FA] mb-3" />
-                <h3 className="text-lg font-bold text-[#F7F9FC]">
-                  Digital &amp; SaaS Architectures
-                </h3>
-                <p className="mt-2 text-sm text-[#9BA6B8]">
-                  Explore how we structure multi-tenant SaaS and enterprise operational platforms.
-                </p>
-              </Link>
-              <Link href="/solutions/cpaas-platform" className="surface-card rounded-2xl p-6 block">
-                <Radio className="w-5 h-5 text-[#22D3EE] mb-3" />
-                <h3 className="text-lg font-bold text-[#F7F9FC]">
-                  CPaaS &amp; SMS Switching Cores
-                </h3>
-                <p className="mt-2 text-sm text-[#9BA6B8]">
-                  Inspect our SMPP, A2P routing, and carrier failover blueprints.
-                </p>
-              </Link>
-              <Link href="/solutions/ai-automation" className="surface-card rounded-2xl p-6 block">
-                <Cpu className="w-5 h-5 text-[#A78BFA] mb-3" />
-                <h3 className="text-lg font-bold text-[#F7F9FC]">
-                  RAG &amp; Agentic AI Systems
-                </h3>
-                <p className="mt-2 text-sm text-[#9BA6B8]">
-                  See how we deploy permission-aware enterprise AI assistants.
-                </p>
-              </Link>
-            </div>
+            <PortfolioConceptMockups />
           </div>
         )}
       </div>

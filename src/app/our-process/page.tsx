@@ -26,7 +26,7 @@ export default function OurProcessPage() {
             Delivery Lifecycle
           </p>
           <h1 className="text-4xl sm:text-5xl font-extrabold text-[#F7F9FC] tracking-tight">
-            How We Take Products From Idea to Production
+            A Structured Approach to Engineering Better Solutions.
           </h1>
           <p className="mt-4 text-base sm:text-lg text-[#9BA6B8] leading-relaxed">
             A structured, transparent 7-step lifecycle designed to reduce delivery risk and maintain engineering velocity.

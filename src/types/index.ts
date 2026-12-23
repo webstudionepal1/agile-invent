@@ -87,6 +87,8 @@ export interface TechnologyCategory {
   items: {
     name: string;
     role: string;
+    logoSrc?: string;
+    iconName?: string;
   }[];
 }
 

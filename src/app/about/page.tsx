@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, Mail, ArrowRight, Compass, Target, Shield, Cpu } from "lucide-react";
 import { companyConfig } from "@/config/company";
@@ -45,19 +46,38 @@ export default function AboutPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Breadcrumbs items={[{ label: "About Us" }]} />
 
-        <div className="max-w-3xl mb-14">
-          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#60A5FA] mb-3">
-            About {companyConfig.name}
-          </p>
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-[#F7F9FC] tracking-tight">
-            {companyConfig.tagline}
-          </h1>
-          <p className="mt-4 text-lg text-[#22D3EE] font-medium">
-            {companyConfig.supportingHeadline}
-          </p>
-          <p className="mt-4 text-base sm:text-lg text-[#9BA6B8] leading-relaxed">
-            {companyConfig.description}
-          </p>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#60A5FA] mb-3">
+              About {companyConfig.name}
+            </p>
+            <h1 className="text-4xl sm:text-5xl font-extrabold text-[#F7F9FC] tracking-tight">
+              Technology Engineering Focused on Real Business Needs.
+            </h1>
+            <p className="mt-4 text-lg text-[#22D3EE] font-medium">
+              {companyConfig.supportingHeadline}
+            </p>
+            <p className="mt-4 text-base sm:text-lg text-[#9BA6B8] leading-relaxed">
+              {companyConfig.description}
+            </p>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#0C1220] aspect-[16/10]">
+              <Image
+                src="/images/about/engineering-workspace.jpg"
+                alt="Software engineering workstation displaying application source code"
+                fill
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="object-cover"
+                priority
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#080B14]/70 via-transparent to-transparent"
+              />
+            </div>
+          </div>
         </div>
 
         {/* Mission & Vision */}

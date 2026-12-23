@@ -80,11 +80,13 @@ export function DevelopmentProcessTimeline() {
 
   return (
     <div ref={containerRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-      {processPhases.map((phase) => (
+      {processPhases.map((phase, idx) => (
         <div
           key={phase.step}
           data-process-card
-          className="surface-card rounded-2xl p-6 flex flex-col justify-between"
+          className={`surface-card rounded-2xl p-6 flex flex-col justify-between ${
+            idx === processPhases.length - 1 ? "md:col-span-2 lg:col-span-2" : ""
+          }`}
         >
           <div>
             <div className="flex items-center justify-between mb-4">

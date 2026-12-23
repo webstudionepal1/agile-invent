@@ -8,8 +8,8 @@ interface FinalCtaSectionProps {
 }
 
 export function FinalCtaSection({
-  headline = "Let's Build Something Extraordinary.",
-  description = "Ready to architect your next software platform, communication infrastructure, or AI system? Partner with Agile Invent.",
+  headline = "Let's Discuss What We Can Build Together.",
+  description = "Have an idea, an existing system to improve or a technical challenge to solve? Connect with Agile Invent to discuss your requirements and explore a practical engineering approach.",
 }: FinalCtaSectionProps) {
   return (
     <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
@@ -21,7 +21,7 @@ export function FinalCtaSection({
           />
           <div className="relative z-10 max-w-3xl mx-auto">
             <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#22D3EE] mb-4">
-              Start Your Engineering Journey
+              Start a Conversation
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F7F9FC] tracking-tight">
               {headline}
@@ -34,7 +34,7 @@ export function FinalCtaSection({
                 href="/contact"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-sm font-semibold bg-[#3B82F6] hover:bg-[#2563EB] text-white transition-all shadow-[0_0_30px_rgba(59,130,246,0.35)]"
               >
-                Start a Project
+                Start a Conversation
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link
