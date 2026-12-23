@@ -1,0 +1,26 @@
+export const servicesConfig = {
+  divisionLabels: {
+    "digital-engineering": "Division 01 — Digital Engineering",
+    "telecom-engineering": "Division 02 — Telecom & Communication Engineering",
+    "ai-systems": "Division 03 — AI & Intelligent Systems",
+  },
+  homeBentoOrder: [
+    "custom-software-development",
+    "cpaas-development",
+    "ai-ml-development",
+    "web-development",
+    "mobile-app-development",
+    "enterprise-software-development",
+    "a2p-messaging-development",
+    "sms-switching-development",
+    "voice-platform-development",
+    "saas-development",
+    "cloud-devops",
+    "ecommerce-development",
+    "ui-ux-design",
+    "graphic-design",
+    "digital-marketing",
+    "blockchain-development",
+    "dedicated-developer-hiring",
+  ],
+} as const;
