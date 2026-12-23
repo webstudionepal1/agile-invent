@@ -162,14 +162,14 @@ export default function HomePage() {
   return (
     <div className="overflow-hidden">
       {/* 1. HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center pt-28 pb-20 px-4 sm:px-6 lg:px-8 bg-tech-grid">
+      <section className="relative min-h-[90vh] flex items-center pt-28 pb-20 px-4 sm:px-6 lg:px-10 xl:px-14 bg-tech-grid">
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(59,130,246,0.16),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(139,92,246,0.12),transparent_55%)] pointer-events-none"
         />
         <ThreeHeroCanvas />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full">
+        <div className="relative z-10 max-w-[1680px] mx-auto w-full">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass border-blue-500/30 text-xs font-mono uppercase tracking-[0.18em] text-[#60A5FA] mb-6">
               <span className="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse" />
@@ -242,8 +242,8 @@ export default function HomePage() {
       </section>
 
       {/* 2. ABOUT AGILE INVENT */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] bg-[#0B0F1B]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14 border-t border-white/[0.06] bg-[#0B0F1B]">
+        <div className="max-w-[1680px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <Reveal className="lg:col-span-6">
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#60A5FA] mb-3">
               About Agile Invent
@@ -290,8 +290,8 @@ export default function HomePage() {
       </section>
 
       {/* 3. CORE SERVICES */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14 border-t border-white/[0.06]">
+        <div className="max-w-[1680px] mx-auto">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#60A5FA] mb-3">
@@ -374,8 +374,8 @@ export default function HomePage() {
       </section>
 
       {/* 4. TELECOM & COMMUNICATION ENGINEERING */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] bg-[#0A0F1C]">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14 border-t border-white/[0.06] bg-[#0A0F1C]">
+        <div className="max-w-[1680px] mx-auto">
           <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
             <div className="max-w-3xl">
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#22D3EE] mb-3">
@@ -414,8 +414,8 @@ export default function HomePage() {
       </section>
 
       {/* 5. AI & GENERATIVE AI ENGINEERING */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14 border-t border-white/[0.06]">
+        <div className="max-w-[1680px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <Reveal delay={0.05} className="lg:col-span-6 order-2 lg:order-1">
             <AiEngineeringPanel />
           </Reveal>
@@ -459,8 +459,8 @@ export default function HomePage() {
       </section>
 
       {/* 6. CLOUD & DEVOPS ENGINEERING */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] bg-[#0B0F1B]">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14 border-t border-white/[0.06] bg-[#0B0F1B]">
+        <div className="max-w-[1680px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <Reveal className="lg:col-span-6">
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#60A5FA] mb-3">
               Cloud &amp; DevOps Engineering
@@ -497,8 +497,8 @@ export default function HomePage() {
       </section>
 
       {/* 7. TECHNOLOGY ECOSYSTEM (AUTHENTIC OFFICIAL SVG LOGOS) */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14 border-t border-white/[0.06]">
+        <div className="max-w-[1680px] mx-auto">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl">
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#22D3EE] mb-3">
@@ -525,8 +525,8 @@ export default function HomePage() {
       </section>
 
       {/* 8. INDUSTRIES WE SERVE */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] bg-[#0B0F1B]">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14 border-t border-white/[0.06] bg-[#0B0F1B]">
+        <div className="max-w-[1680px] mx-auto">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#60A5FA] mb-3">
@@ -573,8 +573,8 @@ export default function HomePage() {
       </section>
 
       {/* 9. HOW WE WORK / ENGINEERING PROCESS */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14 border-t border-white/[0.06]">
+        <div className="max-w-[1680px] mx-auto">
           <Reveal className="max-w-2xl mb-12">
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#60A5FA] mb-3">
               How We Work
@@ -592,8 +592,8 @@ export default function HomePage() {
       </section>
 
       {/* 10. WHY CHOOSE AGILE INVENT */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] bg-[#0B0F1B]">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14 border-t border-white/[0.06] bg-[#0B0F1B]">
+        <div className="max-w-[1680px] mx-auto">
           <Reveal className="max-w-2xl mb-12">
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#60A5FA] mb-3">
               Why Choose Agile Invent
@@ -623,8 +623,8 @@ export default function HomePage() {
       </section>
 
       {/* 11. PORTFOLIO & ILLUSTRATIVE CONCEPTS */}
-      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06]">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14 border-t border-white/[0.06]">
+        <div className="max-w-[1680px] mx-auto">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#60A5FA] mb-3">

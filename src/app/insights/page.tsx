@@ -13,7 +13,7 @@ export const metadata = buildMetadata({
 export default function InsightsPage() {
   return (
     <div className="pt-28 pb-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
         <Breadcrumbs items={[{ label: "Insights" }]} />
 
         <div className="max-w-3xl mb-12">

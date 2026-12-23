@@ -43,7 +43,7 @@ export default async function SolutionDetailPage({
 
   return (
     <div className="pt-28 pb-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
         <Breadcrumbs
           items={[
             { label: "Solutions", href: "/solutions" },

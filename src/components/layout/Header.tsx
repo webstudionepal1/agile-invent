@@ -68,7 +68,7 @@ export function Header() {
           : "bg-transparent border-b border-transparent"
       )}
     >
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14">
         <div className="h-[72px] flex items-center justify-between gap-4">
           <Link
             href="/"
@@ -169,7 +169,7 @@ export function Header() {
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="hidden xl:block glass-dropdown"
           >
-            <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8">
+            <div className="max-w-[1680px] mx-auto px-6 lg:px-8 py-8">
               <div className="grid grid-cols-12 gap-8">
                 <div className="col-span-3 pr-4 border-r border-white/10 flex flex-col justify-between">
                   <div>

@@ -12,8 +12,8 @@ export function FinalCtaSection({
   description = "Have an idea, an existing system to improve or a technical challenge to solve? Connect with Agile Invent to discuss your requirements and explore a practical engineering approach.",
 }: FinalCtaSectionProps) {
   return (
-    <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
+    <section className="py-20 lg:py-24 px-4 sm:px-6 lg:px-10 xl:px-14">
+      <div className="max-w-[1680px] mx-auto">
         <div className="relative overflow-hidden rounded-3xl glass-panel p-8 sm:p-12 lg:p-16 text-center">
           <div
             aria-hidden="true"

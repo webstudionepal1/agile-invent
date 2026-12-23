@@ -20,7 +20,7 @@ export default function CareersPage() {
 
   return (
     <div className="pt-28 pb-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+      <div className="max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 space-y-20">
         {/* A. CAREERS HERO */}
         <section>
           <Breadcrumbs items={[{ label: "Careers" }]} />
